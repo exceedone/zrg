@@ -1,0 +1,29 @@
+# エクシード・ワンのリポジトリの共通の形（リポジトリの整理の計画 §2）。
+# ZRG のコードの書式と警告の設定。
+# 今のファイルに合わせている（変えるための設定ではない）。
+
+root = true
+
+[*]
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+# .cs の文字コードは決めない（BOM 付きとなしの UTF-8 が混ざっている。保存しなおしで中身が変わらないように）
+
+[*.{csproj,props,targets,slnx,xml,json}]
+indent_style = space
+indent_size = 2
+
+[*.ps1]
+indent_style = space
+indent_size = 4
+# Windows PowerShell 5.1 は BOM がないと日本語を読み違える（tools/*.ps1 は今は BOM なし。次に直すときに BOM 付きになる）
+charset = utf-8-bom
+
+[*.md]
+indent_style = space
+trim_trailing_whitespace = false

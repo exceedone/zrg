@@ -1,0 +1,23 @@
+ZRG (Zero-trust RDP Guard)
+Copyright 2026 Exceedone Co., Ltd.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE),
+except for the exment-plugin directory, which is licensed under the
+GNU General Public License, version 3 (see exment-plugin/LICENSE), because the
+plugins run inside Exment (GPL-3.0).
+
+Third-party software
+--------------------
+The following packages are not in this repository; they are restored from
+NuGet and are shipped together with ZRGAgent / ZRGMonitor when published.
+
+  Microsoft.Extensions.Hosting 10.0.13                    MIT (.NET Foundation and Contributors)
+  Microsoft.Extensions.Hosting.WindowsServices 10.0.13    MIT (.NET Foundation and Contributors)
+  Microsoft.Extensions.Http 10.0.13                       MIT (.NET Foundation and Contributors)
+  System.Diagnostics.EventLog 10.0.13                     MIT (.NET Foundation and Contributors)
+  System.Security.Cryptography.ProtectedData 10.0.13      MIT (.NET Foundation and Contributors)
+  (and their dependencies: Microsoft.Extensions.*, System.ServiceProcess.ServiceController, all MIT)
+
+Used only by the tests (not shipped):
+  xunit 2.9.3, xunit.runner.visualstudio 3.1.5            Apache-2.0 (.NET Foundation and Contributors)
+  Microsoft.NET.Test.Sdk 18.12.0                          MIT (Microsoft Corporation)

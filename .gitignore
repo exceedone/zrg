@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+*.user
+*.suo
+.vs/
+
+# Visual Studio（リポジトリの整理の計画 §2）
+packages/
+TestResults/

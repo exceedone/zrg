@@ -1,0 +1,19 @@
+{
+    "plugin_name": "ExmentZRG",
+    "uuid": "044f3dc0-2ed7-4019-82dc-abe4ef9c8f19",
+    "plugin_view_name": "ZRG（Zero-trust RDP Guard）の記録と承認",
+    "plugin_view_name_en": "ZRG (Zero-trust RDP Guard): records and approvals",
+    "description": "ZRG のサービスが送る記録（許可していない接続・ポリシー違反・接続の時間の制限・ファイルのコピー・記録の鎖の先など）を受けて残し、接続の承認を ZRG に返します。記録は編集・削除できません。",
+    "description_en": "Stores the records the ZRG service sends (unauthorized connections, policy violations, session time limits, file copies, the heads of the record chains, ...) and returns the connection approvals to ZRG. The records cannot be edited or deleted.",
+    "author": "Exceedone",
+    "version": "0.1.0",
+    "plugin_type": "api,validator",
+    "uri": "exment_zrg",
+    "target_tables": "zrg_event,zrg_record_digest,zrg_totp",
+    "route": [
+        { "uri": "zrg/events", "method": ["post"], "function": "events" },
+        { "uri": "zrg/approvals", "method": ["get"], "function": "approvals" },
+        { "uri": "zrg/setup", "method": ["post"], "function": "setup" },
+        { "uri": "zrg/verify", "method": ["post"], "function": "verify" }
+    ]
+}

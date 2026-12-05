@@ -1,0 +1,11 @@
+# 改行は変えない。ただし、このリポジトリは共通のひな形の「* -text」を付けない:
+# ファイルはリポジトリの中では LF（Windows では core.autocrlf=true で CRLF）なので、-text にすると Windows でも LF で取り出されてしまう。
+
+# バイナリー
+*.dll binary
+*.exe binary
+*.xlsx binary
+*.docx binary
+*.png binary
+*.ico binary
+*.zip binary

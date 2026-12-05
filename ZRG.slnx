@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ZRGAgent/ZRGAgent.csproj" />
+  <Project Path="ZRGMonitor/ZRGMonitor.csproj" />
+  <Project Path="ZRGVault/ZRGVault.csproj" />
+  <Project Path="ZRG.Tests/ZRG.Tests.csproj" />
+</Solution>

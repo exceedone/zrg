@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Z-04: UIA（System.Windows.Automation）でパスワードの欄（WPF・UWP・ブラウザー）を見分ける -->
+    <UseWPF>true</UseWPF>
+    <!-- Z-10: 記録をパイプでサービスに送る形（RecordProtocol.cs）を ZRGAgent と同じファイルで使う。名前空間をこの記号で分ける -->
+    <DefineConstants>$(DefineConstants);ZRG_MONITOR</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ZRGAgent\RecordProtocol.cs" Link="RecordProtocol.cs" />
+    <!-- Z-12: ログオンの確かめの窓とサービスが話す形（LogonVerifyProtocol.cs）も同じファイルで使う -->
+    <Compile Include="..\ZRGAgent\LogonVerifyProtocol.cs" Link="LogonVerifyProtocol.cs" />
+    <!-- Z-09: filecopy.log の 1 行の形と、Agent から渡す設定（ZRGMonitor が書き、サービスが読む） -->
+    <Compile Include="..\ZRGAgent\FileCopyLog.cs" Link="FileCopyLog.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ZRG.Tests" />
+    <!-- UseWPF にすると暗黙の using から System.IO が外れる（WPF の Path とぶつかるため）。WPF の図形は使わないので戻す -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+</Project>

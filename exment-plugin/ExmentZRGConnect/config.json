@@ -1,0 +1,19 @@
+{
+    "plugin_name": "ExmentZRGConnect",
+    "uuid": "1e04c5b3-675c-4e56-9745-ec4b8811e4e3",
+    "plugin_view_name": "ZRG のいまつなぐ",
+    "plugin_view_name_en": "ZRG: connect now",
+    "description": "現在の IP から ZRG の PC へ RDP 接続の承認を作成します。Exment の 2 段階認証を通った、役割グループの人は自分で承認でき（開始期限 15 分・既定 2 時間）、ほかの人は申請になります。ログオンの確認（認証アプリの 6 桁）の登録もここでします。ExmentZRG と一緒に使います。",
+    "description_en": "Creates an approval for an RDP connection to a ZRG PC from your current IP address. Members of the role group who signed in with Exment's two-factor authentication can approve it themselves (must start within 15 minutes; 2 hours by default); others submit a request. Users also register the authenticator app for the logon check here. Use with ExmentZRG.",
+    "author": "Exceedone",
+    "version": "0.1.0",
+    "plugin_type": "page",
+    "uri": "exment_zrg_connect",
+    "route": [
+        { "uri": "", "method": ["get"], "function": "index" },
+        { "uri": "connect", "method": ["post"], "function": "connect" },
+        { "uri": "totp/start", "method": ["post"], "function": "totpStart" },
+        { "uri": "totp/confirm", "method": ["post"], "function": "totpConfirm" },
+        { "uri": "totp/remove", "method": ["post"], "function": "totpRemove" }
+    ]
+}

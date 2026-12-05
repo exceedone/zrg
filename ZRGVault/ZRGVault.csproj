@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Z-18: ZRG Vault の暗号の部品（設計メモ の 1 段目）。
+       Exment にはパスワードの暗号文だけを置き、PC の中で作り外に出せない鍵（TPM・CNG）でしか戻せない作り。
+       画面・Exment との通信・mstsc への渡し方は 2 段目から。まだ配らない（Release/release.ps1 は ZRGAgent と ZRGMonitor だけを詰める） -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ZRG.Tests" />
+  </ItemGroup>
+</Project>
