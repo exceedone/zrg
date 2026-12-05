@@ -1,5 +1,7 @@
 # ZRG（Zero-trust RDP Guard）
 
+[English](README.en.md)
+
 > **ベータ版です。** 動きや設定の名前は、正式版までに変わることがあります。本番の環境で使う前に、試しの環境で確かめてください。ライセンスのとおり、無保証で提供します。
 
 ZRG は、Windows の PC・サーバーへの RDP（リモート デスクトップ）の接続を、**許可した相手・許可した時間だけ**に絞り、接続の中で起きたことを記録する、オープンソースの Windows のエージェントです。
@@ -33,7 +35,8 @@ ZRG は、セッションが始まるたびに、記録していることを知�
 ## 動く環境
 
 - 64 ビット版の Windows（x64。RDP を受ける側）
-- .NET 10 のランタイム（.NET Runtime と Windows Desktop Runtime）
+- ソースから入れるとき: **.NET 10 SDK**（`tools\install.ps1` がビルドします）。動くときは .NET 10 Runtime と Windows Desktop Runtime を使います（SDK に入っています）
+- 入れる・消す・設定するには、管理者の権限
 - Exment 連携のとき: Exment に `exment-plugin` のプラグインを入れる
 
 ## ビルドとテスト
@@ -52,15 +55,20 @@ php exment-plugin/tests/LogonTotpTest.php
 
 ## 置き方（試し）
 
-管理者の PowerShell で:
+1. [Releases](https://github.com/exceedone/zrg/releases) から最新の版のソース コードを取って展開します（リポジトリを clone してもかまいません）。
+2. 展開したフォルダーで、**管理者の PowerShell** を開いて実行します。
 
-```powershell
-.\tools\install.ps1            # ビルドして C:\ZRG に置き、サービス ZRGAgent を登録する
-.\tools\set-token.ps1          # Exment 連携のとき: API のトークンを DPAPI で守って C:\ZRG\appsettings.json に書く
-.\tools\uninstall.ps1          # 消す（Firewall の規則も元に戻す）
-```
+   ```powershell
+   Get-ChildItem -Recurse | Unblock-File                              # zip を取ったときだけ
+   powershell -ExecutionPolicy Bypass -File .\tools\install.ps1       # ビルドして C:\ZRG に置き、サービス ZRGAgent を登録する
+   powershell -ExecutionPolicy Bypass -File .\tools\set-token.ps1     # Exment 連携のときだけ: API のトークンを DPAPI で守って C:\ZRG\appsettings.json に書く
+   ```
 
-設定は `C:\ZRG\appsettings.json` の `ZRG` です。はじめは検知モード（`Mode: Detect`）で試し、思ったとおりに動くのを確かめてから遮断モードにしてください。各設定の意味は [docs/reference.md](docs/reference.md) にあります。
+   置き場所は `install.ps1` の `-InstallDir` で変えられます。もうある `appsettings.json` は上書きしません。
+3. 設定は `C:\ZRG\appsettings.json` の `ZRG` です。はじめは検知モード（`Mode: Detect`。既定）で試し、思ったとおりに動くのを確かめてから遮断モードにしてください。`C:\ZRG` は管理者と SYSTEM だけが読めるようにしてください。各設定の意味は [docs/reference.md](docs/reference.md) にあります。
+4. 消すとき: `powershell -ExecutionPolicy Bypass -File .\tools\uninstall.ps1`（Windows の RDP の Firewall の規則も元に戻します）。
+
+既定の設定では、何も止めず、何も記録しません（`Mode=Detect`・`AutoBlockOnStart=false`・`EnableMonitor=false`・`LogonVerification=Off`）。
 
 ## 決まり
 
