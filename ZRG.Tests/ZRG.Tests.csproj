@@ -13,7 +13,7 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <!-- Z-13: 蜑阪・螳医ｊ譁ｹ・・rotectedData縲Ｕools/set-token.ps1 繧ょ酔縺假ｼ峨→莠偵＞縺ｫ謌ｻ縺帙ｋ縺九ｒ遒ｺ縺九ａ繧九◆繧√□縺代↓菴ｿ縺・-->
-    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.13" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.15" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
   </ItemGroup>
 
