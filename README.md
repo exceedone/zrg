@@ -65,7 +65,7 @@ php exment-plugin/tests/LogonTotpTest.php
 ## 決まり
 
 - トークン・パスワード・鍵の値は、リポジトリの `appsettings.json` に書かないでください（空のままにする）。置いた先で `tools\set-token.ps1` を使います。
-- 不具合・要望は [Issues](https://github.com/exceedone/zrg/issues) に書いてください。脆弱性の報告のしかたは [SECURITY.md](SECURITY.md) を見てください（公開の Issue には書かないでください）。
+- 協力のしかた（ライセンスの分け方・DCO の Signed-off-by）は [CONTRIBUTING.md](CONTRIBUTING.md) を見てください。不具合・要望は [Issues](https://github.com/exceedone/zrg/issues) に書いてください。脆弱性の報告のしかたは [SECURITY.md](SECURITY.md) を見てください（公開の Issue には書かないでください）。
 
 ## サポート
 

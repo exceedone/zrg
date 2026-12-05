@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability / 脆弱性の報告
+    url: https://github.com/exceedone/zrg/security/advisories/new
+    about: Please do not open a public issue for security problems. / 脆弱性は公開の Issue に書かず、こちらから報告してください。
+  - name: Paid support and deployment help / 有償のサポート・導入の支援
+    url: https://exceedone.co.jp/
+    about: Contact Exceedone Co., Ltd. / 株式会社エクシード・ワンにお問い合わせください。
